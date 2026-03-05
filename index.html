@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html lang="mg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IZY KIOSQUE SHOP</title>
+    <style>.logo-container img {
+    height: 50px; /* Azonao ovaina ho 40px na 60px araka izay hitanao fa mety */
+    width: auto;
+    display: block;
+}
+        :root {
+            --primary-blue: #00d2ff;
+            --dark-blue: #004e92;
+            --bg-black: #050505;
+            --card-bg: #121212;
+            --white: #ffffff;
+            --text-gray: #b0b0b0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-black);
+            color: var(--white);
+            margin: 0;
+            padding-bottom: 90px;
+        }
+
+        /* Header Style */
+       header {
+            background-color: var(--card-bg);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary-blue);
+            position: sticky;
+            top: 0;
+            z-index:100
+          ;
+/* Ny lohateny "JEUX DISPONIBLES" */
+.title-section {
+    color: #ff0000;
+    text-align: center;
+    padding: 10px;
+    text-transform: uppercase;
+}
+
+/* Ny vata (card) misy ny sary */
+.card {
+    background-color: #f9f9f9;
+    border: 2px solid #ff0000; /* Sisiny mena */
+    border-radius: 15px;
+    margin: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Ny bokotra hividianana (Acheter) */
+.btn-buy {
+    display: block;
+    background-color: #ff0000;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 10px;
+    border-radius: 5px;
+}
+        }
+            height: 35px;
+            border-radius: 5px;
+        }
+
+        .cart-status {
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .section-title {
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            text-transform:uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Game Cards */
+        .grid-container {
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .game-card {
+            position: relative;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .game-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-align: center;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            width: 100%;
+        }
+
+        /* Item Rows */
+        .item-row {
+            background: var(--card-bg);
+            margin: 10px 15px;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #1a1a1a;
+        }
+
+        .item-details div { font-weight: bold; }
+        .item-details small { color: var(--text-gray); }
+
+        .price-tag {
+            color: var(--primary-blue);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        /* Inputs */
+        .form-container { padding: 15px; }
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+        }
+        input:focus { border-color: var(--primary-blue); outline: none; }
+
+        .btn-large {
+            width: calc(100% - 30px);
+            margin: 15px;
+            padding: 16px;
+            background: var(--primary-blue);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .warning-box {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 8px;
+            border: 1px solid #ffc107;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #000;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #222;
+        }
+
+        .footer-link { text-decoration: none; color: var(--primary-blue); font-size: 0.8rem; font-weight: bold; }
+
+        .hidden { display: none; }
+        .back-btn { color: var(--primary-blue); padding: 15px; cursor: pointer; display: inline-block; }
+    </style>
+</head>
+<body>
+</div><header><div 
+<span class="shop-name">IZY KIOSQUE SHOP</span></div><div class="cart-status">🛒 <span id="cart-count">0</span></div></header>
+</header>
+
+<div id="page-home">
+    <header>
+        <div class="logo-container">
+            <img src="https://i.supaimg.com/1c26de7f-8e69-4b8e-bc1b-b4de4b068005.jpg" alt="logo">
+        </div><header><div class="header-left"><span class="shop-name">IZY KIOSQUE<span id="cart-count"></span></div></header>
+        <div class="IZY KIOSQUE SHOP">🛒 <span id="cart-count">0</span></div>
+    </header>
+    
+    <div class="section-title">🎮 RECHARGE DISPONIBLES✅</div>
+    
+    <div class="grid-container">
+        <div class="game-card" onclick="showPage('page-ff')">
+            <img src="https://i.supaimg.com/21bb9a6c-f0b4-4270-987e-38a5735561e7.gif" alt="Free Fire">
+            <div class="game-overlay">FREE FIRE</div>
+        </div>
+        
+        <div class="game-card" onclick="showPage('page-pubg')">
+            <img src="https://i.supaimg.com/fd3e65d6-acac-421c-897c-8619e87d4d32.gif" alt="PUBG">
+            <div class="game-overlay">PUBG MOBILE</div>
+        </div>
+    </div>
+</div>
+
+<div id="page-ff" class="hidden">
+    <div class="back-btn" onclick="showPage('page-home')">← RETOUR</div>
+    <div class="section-title">FREE FIRE DIAMONDS</div>
+    <div id="ff-list"></div>
+</div>
+
+<div id="page-pubg" class="hidden">
+    <div class="back-btn" onclick="showPage('page-home')">← RETOUR</div>
+    <div class="section-title">PUBG MOBILE UC</div>
+    <div id="pubg-list"></div>
+</div>
+
+<div id="page-cart" class="hidden">
+    <div class="back-btn" onclick="showPage('page-home')">← CONTINUER</div>
+    <div class="section-title">VOTRE PANIER</div>
+    <div class="item-row">
+        <div id="cart-item-name">---</div>
+        <div id="cart-item-price" class="price-tag">0 Ar</div>
+    </div>
+    <button class="btn-large" onclick="showPage('page-info')">VALIDER LA COMMANDE</button>
+</div>
+
+<div id="page-info" class="hidden">
+    <div class="back-btn" onclick="showPage('page-cart')">← RETOUR</div>
+    <div class="warning-box">
+        ⚠️ Tsy miantoka ny UID diso izahay, jereo tsara azafady. Veuillez fournir UID + Username correctly.
+    </div>
+    <div class="form-container">
+        <input type="text" id="user-uid" placeholder="ID JOUEUR (UID)">
+        <input type="text" id="user-name" placeholder="NOM DU JOUEUR (Username)">
+        <input type="text" id="user-phone" placeholder="NUMÉRO MANDEFA VOLA">
+    </div>
+    <button class="btn-large" onclick="showPage('page-pay')">SUIVANT</button>
+</div>
+
+<div id="page-pay" class="hidden">
+    <div class="back-btn" onclick="showPage('page-info')">← RETOUR</div>
+    <div style="text-align:center; padding: 20px;">
+        <p style="color:var(--text-gray)">TOTAL À PAYER :</p>
+        <div id="final-price" style="font-size:2.5rem; color:var(--primary-blue); font-weight:bold;">0 Ar</div>
+    </div>
+    
+    <div class="form-container">
+        <div style="background:#111; padding:20px; border-radius:10px; border-left: 4px solid #ff9800;">
+            <p style="margin:0 auto; font-weight:bold;">1. Envoyez le montant vers :</p>
+            <small>NOM : JEAN PIERRE</small><br>
+            <span style="font-size:1.3rem; color:#ff9800; font-weight:bold;">032 31 483 02</span>
+        </div>
+        
+        <p style="margin-top:20px;">2. Ampidiro ny Référence SMS :</p>
+        <input type="text" id="ref-id" placeholder="Ex: PP260201.1919.A36818">
+    </div>
+    <button class="btn-large" onclick="sendOrder()">CONFIRMER MON ACHAT</button>
+</div>
+
+<div id="page-success" class="hidden" style="text-align:center; padding-top:80px;">
+    <div style="font-size: 100px; color: var(--primary-blue);">✓</div>
+    <h2>COMMANDE ENVOYÉE !</h2>
+    <p style="color:var(--text-gray); padding:0 20px;">Veuillez patienter 5 à 15 min. Misaotra anao!</p>
+    <button class="btn-large" onclick="location.reload()">RETOUR AU MENU</button>
+</div>
+
+<footer>
+    <a href="https://www.facebook.com/profile.php?id=61585473633831" class="footer-link">FACEBOOK</a>
+    <a href="https://www.facebook.com/profile.php?id=61586970823339" class="footer-link">PAGE</a>
+</footer>
+
+<script>
+    let currentOrder = { name: '', price: '' };
+
+    // FF PRICES 
+    const ffData = [
+        { n: "110 💎", p: 4750 }, { n: "220 💎", p: 9500 }, { n: "330 💎", p: 14250 },
+        { n: "440 💎", p: 19000 }, { n: "550 💎", p: 23750 }, { n: "660 💎", p: 28500 },
+        { n: "Weekly 🎟️", p: 12500 }, { n: "Monthly 🎫", p: 47500 },
+        { n: "Level Up Nouveau 6 (120💎)", p: 3000 },
+        { n: "Level Up Nouveau 10 (200💎)", p: 5500 },
+        { n: "Level Up Nouveau 30 (350💎)", p: 6500 }
+    ];
+
+    // PUBG PRICESh
+    const pubgData = [
+        { n: "60 UC", p: 4500 }, { n: "180 UC", p: 12500 }, { n: "240 UC", p: 16600 },
+        { n: "325 UC", p: 20700 }, { n: "445 UC", p: 29000 }, { n: "505 UC", p: 33000 },
+        { n: "660 UC", p: 41700 }, { n: "840 UC", p: 53700 }
+    ];
+
+    function renderList(targetId, data, gameName) {
+        const container = document.getElementById(targetId);
+        data.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'item-row';
+            div.innerHTML = `
+                <div class="item-details">
+                    <div>${item.n}</div>
+                    <small>${gameName}</small>
+                </div>
+                <div style="display:flex; align-items:center;">
+                    <span class="price-tag">${item.p} Ar</span>
+                    <button class="btn-add" onclick="addToCart('${gameName} - ${item.n}', ${item.p})">AJOUTER</button>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function showPage(pageId) {
+        document.querySelectorAll('div[id^="page-"]').forEach(p => p.classList.add('hidden'));
+        document.getElementById(pageId).classList.remove('hidden');
+        window.scrollTo(0,0);
+    }
+
+    function addToCart(name, price) {
+        currentOrder = { name, price };
+        document.getElementById('cart-count').innerText = "1";
+        document.getElementById('cart-item-name').innerText = name;
+        document.getElementById('cart-item-price').innerText = price + " Ar";
+        document.getElementById('final-price').innerText = price + " Ar";
+        showPage('page-cart');
+    }
+
+    function sendOrder() {
+        const uid = document.getElementById('user-uid').value;
+        const uname = document.getElementById('user-name').value;
+        const phone = document.getElementById('user-phone').value;
+        const ref = document.getElementById('ref-id').value;
+
+        if(!uid || !uname || !ref) { alert("Fenoy tsara ny banga rehetra!"); return; }
+
+        const message = `*IZY KIOSQUE SHOP*%0A` +
+                        `--------------------------%0A` +
+                        `*Produit :* ${currentOrder.name}%0A` +
+                        `*Prix :* ${currentOrder.price} Ar%0A` +
+                        `*UID :* ${uid}%0A` +
+                        `*Username :* ${uname}%0A` +
+                        `*Réf :* ${ref}%0A` +
+                        `*Envoyé par :* ${phone}%0A` +
+                        `*Email :* blackmasova51@gmail.com`;
+
+        window.open(`https://wa.me/261323148302?text=${message}`, '_blank');
+        showPage('page-success');
+    }
+
+    renderList('ff-list', ffData, 'FREE FIRE');
+    renderList('pubg-list', pubgData, 'PUBG');
+</script>
+
+</body>
+</html>
